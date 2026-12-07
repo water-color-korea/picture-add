@@ -33,6 +33,7 @@ except Exception:
     HAS_DND = False
 
 SUBFOLDER = "사진합치기"
+BRAND = "블루로켓(전종근) 개발"
 FONT = ("맑은 고딕", 10)
 FONT_B = ("맑은 고딕", 10, "bold")
 THUMB = 64
@@ -182,7 +183,7 @@ def result_size(images):
 class App:
     def __init__(self, files):
         self.root = TkinterDnD.Tk() if HAS_DND else tk.Tk()
-        self.root.title("사진 세로 합치기")
+        self.root.title(f"사진 세로 합치기  -  {BRAND}")
         self.root.geometry("1100x760")
         self.root.minsize(800, 500)
         self.items = []      # {"img", "name", "thumb"}
@@ -249,8 +250,12 @@ class App:
         self.pv.pack(side="left", fill="both", expand=True)
         self.pv.bind("<Configure>", lambda e: self.schedule_preview())
 
-        self.status = tk.Label(r, text="", anchor="w", font=FONT, bg="#f9fafb", padx=10, pady=5)
-        self.status.pack(fill="x", side="bottom")
+        foot = tk.Frame(r, bg="#f9fafb")
+        foot.pack(fill="x", side="bottom")
+        tk.Label(foot, text=f"🚀 {BRAND}", font=("맑은 고딕", 9, "bold"), fg="#2563eb", bg="#f9fafb",
+                 padx=12).pack(side="right")
+        self.status = tk.Label(foot, text="", anchor="w", font=FONT, bg="#f9fafb", padx=10, pady=5)
+        self.status.pack(side="left", fill="x", expand=True)
 
         # 마우스 휠
         def wheel(e):
