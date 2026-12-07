@@ -20,3 +20,12 @@
 git clone https://github.com/water-color-korea/picture-add.git
 ```
 `start.bat`를 실행하면 처음 한 번은 필요한 패키지를 자동으로 설치합니다. 업데이트는 `update.bat`로 합니다.
+
+## 설치 없이 바로 쓰기 (.exe)
+파이썬이 없는 PC에서도 아래 파일 하나만 받아서 더블클릭하면 됩니다.
+
+👉 **https://github.com/water-color-korea/picture-add/releases/latest/download/PictureAdd.exe**
+
+- 처음 실행할 때 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요.
+- 코드를 고쳐서 올리면 GitHub가 새 .exe를 자동으로 만들어 줍니다. 몇 분 걸립니다.
+
